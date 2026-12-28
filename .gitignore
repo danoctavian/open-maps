@@ -1,0 +1,8 @@
+preview/
+node_modules/
+dist/
+.cache/
+public/t/4/
+public/t/5/
+.venv/
+__pycache__/

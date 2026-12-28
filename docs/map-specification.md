@@ -1,6 +1,6 @@
 # Open Maps — Historical world atlas
 
-**Status** · Proposed specification for the map foundation and historical layers
+**Status** · Design proposal. See the [implementation guide](../README.md) for the working feature set and data limitations. The initial renderer uses Leaflet and Canvas so the map remains usable with WebGL disabled.
 
 ## Product goal
 
