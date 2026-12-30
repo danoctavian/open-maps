@@ -1,0 +1,393 @@
+body {
+  margin: 0;
+  background: #255269;
+  color: #fcf5e1;
+  font: 16px system-ui;
+}
+#map,
+#labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+#labels {
+  pointer-events: none;
+  z-index: 2;
+}
+#map {
+  z-index: 1;
+  background: transparent;
+}
+#base {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.panel {
+  z-index: 3;
+}
+.leaflet-control-attribution {
+  font-size: 12px;
+}
+
+.panel,
+#layers[open] section {
+  position: absolute;
+  background: #142a32f7;
+  border: 1px solid #fff4;
+  box-shadow: 0 4px 18px #091a2833;
+  border-radius: 12px;
+}
+header {
+  left: 20px;
+  top: 20px;
+  display: flex;
+  align-items: center;
+  padding: 11px 18px 11px 12px;
+  gap: 12px;
+  font:
+    25px Georgia,
+    "Liberation Serif",
+    serif;
+}
+svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+header svg {
+  width: 36px;
+  height: 36px;
+  color: #edc47a;
+  stroke-width: 0.8;
+}
+button,
+#layers summary {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  height: 46px;
+  border-radius: 10px;
+}
+button:hover,
+#layers summary:hover {
+  background: #ffffff19;
+}
+#layers summary::-webkit-details-marker {
+  display: none;
+}
+#layers {
+  right: 20px;
+  top: 20px;
+}
+#layers section {
+  right: 0;
+  top: 55px;
+  width: 225px;
+  padding: 12px;
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  cursor: pointer;
+}
+input {
+  accent-color: #e4b563;
+  width: 18px;
+  height: 18px;
+}
+nav {
+  right: 20px;
+  bottom: 54px;
+}
+nav button + button {
+  border-top: 1px solid #ffffff26;
+  border-radius: 0;
+}
+footer {
+  bottom: 38px;
+  left: 20px;
+  padding: 10px 14px;
+  font: 13px monospace;
+}
+.city,
+.area {
+  position: absolute;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  font:
+    18px Georgia,
+    "Liberation Serif",
+    serif;
+  color: #251e14;
+  text-shadow:
+    0 0 3px #fff8df,
+    0 0 4px #fff8df,
+    0 0 5px #fff8df;
+}
+.city {
+  pointer-events: auto;
+  padding: 0 6px 26px;
+  height: 50px;
+}
+.city:hover {
+  background: none;
+  color: #83360d;
+}
+.city:after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffcf74;
+  border: 2px solid #3b2719;
+  box-shadow:
+    0 0 0 1px #fff8d2,
+    0 2px 6px #0007;
+}
+.city:hover:after {
+  transform: scale(1.35);
+}
+.area {
+  font-size: clamp(14px, 1.6vw, 24px);
+  text-transform: uppercase;
+  letter-spacing: 0.27em;
+  opacity: 0.72;
+}
+.water {
+  color: #fff;
+  font-style: italic;
+  font-size: clamp(14px, 1.35vw, 22px);
+  text-transform: none;
+  text-shadow: 0 1px 5px #073145;
+}
+@media (max-width: 600px) {
+  header {
+    font-size: 20px;
+    left: 12px;
+    top: 12px;
+    padding: 7px 12px;
+  }
+  header svg {
+    width: 30px;
+    height: 30px;
+  }
+  #layers {
+    right: 12px;
+    top: 12px;
+  }
+  nav {
+    right: 12px;
+  }
+  footer {
+    left: 12px;
+    bottom: 34px;
+  }
+  .city {
+    font-size: 16px;
+  }
+}
+#map {
+  isolation: isolate;
+}
+[data-theme="Parchment"] .leaflet-tile-pane {
+  filter: sepia(0.78) contrast(0.9);
+}
+[data-theme="Muted"] .leaflet-tile-pane {
+  filter: saturate(0.34) brightness(1.05);
+}
+#timeline {
+  bottom: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 490px));
+  display: flex;
+  align-items: center;
+  padding: 14px 22px;
+  gap: 22px;
+}
+output {
+  color: #ffda90;
+  font:
+    24px Georgia,
+    serif;
+  min-width: 105px;
+  text-align: center;
+}
+.slider {
+  flex: 1;
+}
+#year {
+  width: 100%;
+  margin: 0;
+  cursor: ew-resize;
+}
+#ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #dfded8;
+}
+#ticks button {
+  font-size: 12px;
+  min-width: 0;
+  height: 24px;
+  padding: 0 2px;
+}
+#ticks .active {
+  color: #ffd68b;
+  font-weight: 700;
+}
+#layers {
+  z-index: 6;
+}
+#layers section {
+  max-height: calc(100dvh - 130px);
+  overflow: auto;
+}
+#layers label {
+  font-size: 15px;
+}
+#theme {
+  margin-left: auto;
+  background: #243c44;
+  color: white;
+  padding: 6px;
+  border-radius: 6px;
+  font: inherit;
+}
+#sources {
+  height: 36px;
+  width: 100%;
+  color: #ffd68b;
+}
+#info {
+  left: 20px;
+  top: 96px;
+  width: min(270px, calc(100vw - 83px));
+  padding: 20px;
+  z-index: 4;
+}
+#info h2 {
+  font:
+    26px Georgia,
+    serif;
+  margin: 10px 0;
+}
+#info p,
+#routeHint {
+  line-height: 1.55;
+  font-size: 14px;
+  margin: 10px 0;
+}
+#info a,
+small {
+  color: #ffda90;
+  font-size: 14px;
+}
+#close {
+  float: right;
+  font-size: 24px;
+  margin: -12px;
+}
+[role="status"] {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 7;
+  color: white;
+  background: #7e3028;
+  padding: 12px;
+}
+.leaflet-control-attribution {
+  max-width: 95vw;
+}
+.city:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid orange;
+}
+@media (max-width: 980px) {
+  footer {
+    display: none;
+  }
+  #timeline {
+    bottom: 48px;
+    width: min(500px, calc(100% - 160px));
+    padding: 10px 14px;
+    left: 14px;
+    transform: none;
+    gap: 8px;
+  }
+}
+@media (max-width: 650px) {
+  #timeline {
+    display: block;
+    width: calc(100% - 56px);
+    bottom: 49px;
+  }
+  nav {
+    bottom: 166px;
+  }
+  #timeline output {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  #ticks button {
+    font-size: 11px;
+  }
+  #info {
+    left: 12px;
+    top: 65px;
+    max-height: 45dvh;
+    overflow: auto;
+  }
+}
+@media (max-height: 500px) {
+  #timeline {
+    bottom: 24px;
+    display: flex;
+    width: calc(100% - 150px);
+    left: 6px;
+    gap: 8px;
+  }
+  #ticks,
+  footer,
+  .leaflet-control-scale {
+    display: none;
+  }
+  nav {
+    bottom: 30px;
+  }
+  #info {
+    max-height: 35dvh;
+    overflow: auto;
+  }
+}
+@media (max-width: 550px) {
+  .leaflet-control-scale {
+    display: none;
+  }
+  .leaflet-control-attribution {
+    font-size: 11px;
+  }
+}
+#timeline output {
+  font-family: Georgia, "Liberation Serif", serif;
+}

@@ -1,0 +1,6 @@
+numpy==2.5.5
+pillow==13.0.0
+ijson==3.6.0
+shapely==2.2.0
+pyshp==3.2.0
+playwright==1.66.1

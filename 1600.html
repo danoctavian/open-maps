@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Open Maps · 1600 CE</title>
+  </head>
+  <body>
+    <img id="base" alt="World relief map" src="/src/world.webp?inline" />
+    <div id="map"></div>
+    <div id="labels"></div>
+    <header class="panel">
+      <svg viewBox="0 0 32 32">
+        <circle cx="16" cy="16" r="12" />
+        <path d="M16 0l3 13 13 3-13 3-3 13-3-13-13-3 13-3Z" />
+        <path
+          fill="currentColor"
+          d="M16 0v16l-3-3ZM32 16H16l3-3ZM16 32V16l3 3ZM0 16h16l-3 3Z"
+        /></svg
+      >Open Maps
+    </header>
+    <details id="layers" class="panel">
+      <summary title="Map layers" aria-label="Map layers">
+        <svg viewBox="0 0 24 24">
+          <path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5" />
+        </svg>
+      </summary>
+
+      <section>
+        <div id="options"></div>
+        <label
+          >Style
+          <select id="theme"></select
+        ></label>
+        <p id="routeHint" hidden></p>
+        <button id="sources">About the data</button>
+      </section>
+    </details>
+    <aside id="info" class="panel" hidden>
+      <button aria-label="Close" id="close">×</button><small></small>
+      <h2></h2>
+      <p></p>
+      <a target="_blank" rel="noopener"></a>
+    </aside>
+    <div id="timeline" class="panel">
+      <output>1600 CE</output>
+      <select aria-label="Explore a region" id="views">
+        <option value="">Explore a region</option>
+      </select>
+      <a href="./index.html">Antiquity</a>
+    </div>
+    <div role="status" hidden></div>
+    <nav class="panel">
+      <button title="World view" aria-label="World view" id="world">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <ellipse cx="12" cy="12" rx="4" ry="9" />
+          <path d="M3 12h18" />
+        </svg>
+      </button>
+      <button title="Reset view" aria-label="Reset view" id="home">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10" />
+        </svg>
+      </button>
+      <button id="plus" aria-label="Zoom in">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>
+      </button>
+      <button id="minus" aria-label="Zoom out">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+      </button>
+    </nav>
+    <footer class="panel"></footer>
+    <script type="module" src="/overlays/1600/main.ts"></script>
+  </body>
+</html>
